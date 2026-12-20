@@ -27,12 +27,20 @@ jobs:
           include ':app'" > settings.gradle
           echo "plugins { id 'com.android.application' version '8.7.3' }
           android { namespace 'uz.vibe.app'; compileSdk 35
-            defaultConfig { applicationId 'uz.vibe.app'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0' }
+            defaultConfig { applicationId 'uz.vibe.app'; minSdk 23; targetSdk 35; versionCode 2; versionName '1.1' }
           }" > app/build.gradle
+          mkdir -p app/src/main/res/drawable
+          cat > app/src/main/res/drawable/vibe_icon.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <path android:fillColor="#161B32" android:pathData="M54,0 A54,54 0,1 1,54 108 A54,54 0,1 1,54 0 Z"/>
+            <path android:fillColor="#42E5D0" android:pathData="M23,30 L39,30 L54,68 L69,30 L85,30 L61,82 L47,82 Z"/>
+          </vector>
+          EOF
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
             <uses-permission android:name="android.permission.INTERNET"/>
-            <application android:label="VIBE.UZ" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false">
+            <application android:icon="@drawable/vibe_icon" android:label="VIBE.UZ" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false">
               <activity android:name=".Main" android:exported="true">
                 <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
               </activity>
