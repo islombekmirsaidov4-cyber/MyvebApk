@@ -76,7 +76,6 @@ jobs:
             <style name="SplashTheme" parent="AppTheme">
               <item name="android:windowSplashScreenBackground">#10172B</item>
               <item name="android:windowSplashScreenAnimatedIcon">@drawable/vibe_icon</item>
-              <item name="android:postSplashScreenTheme">@style/AppTheme</item>
             </style>
           </resources>
           EOF
